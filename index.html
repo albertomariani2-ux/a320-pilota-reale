@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Volare l'A320 Come un Pilota Reale</title>
+<meta name="description" content="Guida gratuita in italiano per volare l'A320neo FlyByWire su Microsoft Flight Simulator con metodo: CRM, MCDU, SimBrief, checklist e callout.">
 <meta property="og:title" content="Volare l'A320 Come un Pilota Reale">
 <meta property="og:description" content="Dal pre-flight al touchdown: procedure CRM, MCDU, SimBrief e checklist professionali — basato sui protocolli di volo di Alberto Mariani.">
 <style>
@@ -549,7 +550,7 @@ li{margin-bottom:8px;}
 <section class="phase" id="efb">
   <div class="phase-label">06 &mdash; SETUP</div>
   <h2>Configurazione dell'Electronic Flight Bag</h2>
-  <p><span class="pill">Version note</span> Utilizzare FlyByWire A32NX versione Development (include cFMS e modello idraulico avanzato).</p>
+  <p><span class="pill">Version note</span> FlyByWire A32NX, versione Development (consigliata da FlyByWire, sempre la più aggiornata) oppure Stable (aggiornata più di rado, ma più collaudata).</p>
   <div class="grid2">
     <div class="card"><h3>SimBrief Username</h3><p style="margin:0">Sincronizzato per import OFP.</p></div>
     <div class="card"><h3>Aircraft State</h3><p style="margin:0">Selezionato su "Cold &amp; Dark" per massimo realismo.</p></div>
@@ -607,9 +608,9 @@ ETD: 1030Z &nbsp; ETA: 1215Z &nbsp; BLOCK: 01H45M
     Real OAT: <span class="big">15°C</span> &nbsp;&rarr;&nbsp; FLEX Temp: <span class="big" style="color:var(--amber)">56°C</span> &nbsp;&rarr;&nbsp; Reduced Thrust
   </div>
   <p style="margin-top:20px">Il FLEX (Assumed Temperature Method) "inganna" il computer facendogli credere che fuori faccia molto più caldo del reale. Risultato: l'aereo calcola che l'aria sia meno densa e usa una spinta ridotta per decollare, riducendo usura motori e costi operativi.</p>
-  <div class="readout">MCDU: PERF &rarr; TAKE OFF &rarr; FLEX TEMP = <span class="val">56</span> <span class="tag">(il display mostrerà THR FLEX invece di TOGA)</span></div>
+  <div class="readout">MCDU: PERF &rarr; TAKE OFF &rarr; FLEX TEMP = <span class="val">56</span> <span class="tag">(al decollo l'FMA mostrerà MAN FLX +56 invece di MAN TOGA)</span></div>
   <div class="card warn" style="margin-top:16px">
-    <p style="margin:0"><b>Regola d'oro:</b> non usare FLEX se pista bagnata/ghiacciata, pista corta, vento contrario forte, o temperatura reale già molto alta.</p>
+    <p style="margin:0"><b>Regola d'oro:</b> niente FLEX su pista contaminata (neve, slush, ghiaccio) o con windshear previsto: si usa TOGA. Su pista bagnata il FLEX è ammesso, purché il calcolo delle prestazioni sia fatto per pista bagnata. La FLEX deve sempre essere superiore alla temperatura reale: se il calcolo non la fornisce, TOGA.</p>
   </div>
 </section>
 
@@ -643,7 +644,7 @@ BLOCK FUEL&nbsp;&nbsp;6.2
     <div class="card">
       <h3>PERF Take Off</h3>
       <ul style="margin:0">
-        <li>Inserire V1, VR, V2 (da OFP)</li>
+        <li>Inserire V1, VR, V2 (dal calcolo prestazioni)</li>
         <li>TRANS ALT (da AIP locale)</li>
         <li>THR RED ALT / ACC ALT &mdash; 1500 ft AGL default</li>
         <li>FLAPS/CONF &mdash; 1+F o 2</li>
@@ -686,11 +687,13 @@ BLOCK FUEL&nbsp;&nbsp;6.2
 1. <span class="val">BEACON ON</span> &mdash; essenziale, prima di aprire qualsiasi valvola<br>
 2. THR LEVERS &mdash; IDLE<br>
 3. ENG MODE SEL &mdash; IGN/START<br>
-4. ENG 2 MASTER ON &mdash; Airbus avvia sempre prima il motore 2<br>
-5. Attendere N2 &gt; 20%, verificare parametri stabili<br>
-6. ENG 1 MASTER ON<br>
-7. APU Bleed &amp; Master OFF &mdash; dopo l'avvio riuscito di entrambi
+4. ENG 1 MASTER ON<br>
+5. Attendere AVAIL e parametri stabili al minimo<br>
+6. ENG 2 MASTER ON &mdash; attendere di nuovo AVAIL<br>
+7. ENG MODE SEL &mdash; NORM<br>
+8. APU Bleed &amp; Master OFF &mdash; dopo l'avvio riuscito di entrambi
   </div>
+  <p style="margin-top:12px;font-size:14px"><b>Quale motore per primo?</b> Da gennaio 2025 la SOP Airbus prevede il motore 1. Prima si partiva di solito dal 2, e alcune compagnie seguono ancora un ordine diverso.</p>
 </section>
 
 <section class="phase" id="taxi">
@@ -716,17 +719,17 @@ BLOCK FUEL&nbsp;&nbsp;6.2
   <div class="phase-label">15 &mdash; ESECUZIONE</div>
   <h2>La corsa di decollo: callout standardizzati</h2>
   <div class="readout">
-    <div class="callout-row"><span class="who pf">PF</span><span>Leve su FLEX/TOGA &mdash; "THRUST SET"</span></div>
-    <div class="callout-row"><span class="who">PM</span><span>N1 stabile &mdash; "FLEX 56" (o "TOGA") / "POWER CHECKED"</span></div>
-    <div class="callout-row"><span class="who pf">PF</span><span>"GEAR F" &middot; "CHECKED"</span></div>
-    <div class="callout-row"><span class="who">PM</span><span>80 nodi &mdash; "EIGHTY KNOTS"</span></div>
+    <div class="callout-row"><span class="who pf">PF</span><span>Leve su FLX/TOGA, legge l'FMA &mdash; "MAN FLEX 56, SRS, RUNWAY, AUTOTHRUST BLUE"</span></div>
+    <div class="callout-row"><span class="who">PM</span><span>N1 verificato entro 80 nodi &mdash; "THRUST SET"</span></div>
+    <div class="callout-row"><span class="who">PM</span><span>100 nodi &mdash; "ONE HUNDRED KNOTS"</span></div>
+    <div class="callout-row"><span class="who pf">PF</span><span>"CHECKED"</span></div>
     <div class="callout-row"><span class="who">PM</span><span>V1 &mdash; "V ONE"</span></div>
     <div class="callout-row"><span class="who">PM</span><span>VR &mdash; "ROTATE" (PF tira il sidestick, pitch 12&ndash;15°)</span></div>
     <div class="callout-row"><span class="who">PM</span><span>Liftoff &mdash; "POSITIVE RATE"</span></div>
     <div class="callout-row"><span class="who pf">PF</span><span>"GEAR UP"</span></div>
   </div>
   <div class="grid2" style="margin-top:16px">
-    <div class="card"><h3>400 ft AGL</h3><p style="margin:0">Autopilot disponibile &mdash; il PF lo inserisce.</p></div>
+    <div class="card"><h3>Autopilota</h3><p style="margin:0">Inseribile da 100 ft AGL e almeno 5 secondi dopo il distacco. Molti piloti lo inseriscono più in alto.</p></div>
     <div class="card"><h3>THR RED ALT</h3><p style="margin:0">FMA mostra "LVR CLB" lampeggiante &mdash; PF sposta le leve su CL detent.</p></div>
   </div>
 </section>
@@ -735,16 +738,16 @@ BLOCK FUEL&nbsp;&nbsp;6.2
   <div class="phase-label">16 &mdash; ESECUZIONE</div>
   <h2>Gestione della salita: FMA e transizione</h2>
   <div class="grid3">
-    <div class="card"><h3>Thrust</h3><p style="margin:0">SRS &rarr; THR CLB</p></div>
+    <div class="card"><h3>Thrust</h3><p style="margin:0">MAN FLX (o MAN TOGA) &rarr; THR CLB</p></div>
     <div class="card"><h3>Vertical</h3><p style="margin:0">SRS &rarr; CLB &rarr; ALT* &rarr; ALT</p></div>
-    <div class="card"><h3>Lateral</h3><p style="margin:0">RWY TRK &rarr; NAV</p></div>
+    <div class="card"><h3>Lateral</h3><p style="margin:0">RWY &rarr; NAV</p></div>
   </div>
-  <p style="margin-top:16px">Regola CRM: il PF annuncia "CHECKED" ad ogni cambio di stato dell'FMA.</p>
+  <p style="margin-top:16px">Regola CRM: ad ogni cambio dell'FMA il PF legge ad alta voce il nuovo modo e il PM risponde "CHECKED".</p>
   <div class="readout" style="margin-top:8px">
     <div class="callout-row"><span class="who pf">PF</span><span>"Passing ten thousand feet &mdash; ANTI ICE &mdash; ENG AND WING &mdash; CHECK"</span></div>
-    <div class="callout-row"><span class="who">PM</span><span>verifica overhead &mdash; "ENG ANTI ICE ON, WING ANTI ICE ON &mdash; CHECKED"</span></div>
+    <div class="callout-row"><span class="who">PM</span><span>verifica overhead &mdash; "ENG ANTI ICE ON (o OFF), WING ANTI ICE ON (o OFF) &mdash; CHECKED"</span></div>
   </div>
-  <p style="margin-top:12px;font-size:14px">Attivare se OAT &lt; +10°C con umidità visibile. Critico per la sicurezza.</p>
+  <p style="margin-top:12px;font-size:14px"><b>Motori:</b> ON con temperatura di +10°C o meno e umidità visibile. <b>Ali:</b> ON se si forma ghiaccio. Il callout è un controllo: si accende solo ciò che serve.</p>
 </section>
 
 <section class="phase" id="cruise">
@@ -803,7 +806,7 @@ BLOCK FUEL&nbsp;&nbsp;6.2
   <div class="readout">
     <div class="callout-row"><span class="who pf">PF</span><span>Touchdown &mdash; leve su REV MAX (se necessario)</span></div>
     <div class="callout-row"><span class="who">PM</span><span>"SPOILERS, DECEL, REVERSERS GREEN"</span></div>
-    <div class="callout-row"><span class="who">PM</span><span>80 kt &mdash; "SEVENTY KNOTS"</span></div>
+    <div class="callout-row"><span class="who">PM</span><span>70 kt &mdash; "SEVENTY KNOTS"</span></div>
     <div class="callout-row"><span class="who pf">PF</span><span>Leve inversori a IDLE</span></div>
   </div>
 </section>
@@ -822,7 +825,7 @@ BLOCK FUEL&nbsp;&nbsp;6.2
     </div>
     <p>Hai smesso di "giocare con i sistemi". Ora operi la macchina con metodologia e consapevolezza.</p>
     <div class="blue-skies">Blue skies.</div>
-    <div class="credit">Guida operativa A320 &middot; basata sui protocolli di volo di Alberto Mariani</div>
+    <div class="credit">Guida operativa A320 &middot; basata sui protocolli di volo di Alberto Mariani<br>Solo per simulazione di volo: non usare per il volo reale. Non affiliata ad Airbus o FlyByWire.</div>
   </div>
 </div>
 
